@@ -1,6 +1,6 @@
 import { getAllCrossings } from "@/lib/api";
 import CrossingCard from "@/components/CrossingCard";
-import RefreshButton from "@/components/RefreshButton";
+import AutoRefresh from "@/components/AutoRefresh";
 
 export const revalidate = 60; // Revalidate every 60 seconds
 
@@ -16,6 +16,7 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800">
+      <AutoRefresh interval={60000} />
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-6xl mx-auto">
           {/* Header */}

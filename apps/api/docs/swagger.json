@@ -1,0 +1,239 @@
+{
+    "schemes": [
+        "http",
+        "https"
+    ],
+    "swagger": "2.0",
+    "info": {
+        "description": "API for checking traffic conditions at Singapore-Malaysia border crossings\nProvides real-time traffic information for Johor-Singapore Causeway and Tuas Second Link",
+        "title": "Border Crossing Traffic API",
+        "contact": {
+            "name": "API Support",
+            "email": "support@example.com"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/api/v1",
+    "paths": {
+        "/crossings": {
+            "get": {
+                "description": "Get traffic information for all Singapore-Malaysia border crossings",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "crossings"
+                ],
+                "summary": "Get all border crossings",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.CrossingsResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/crossings/causeway": {
+            "get": {
+                "description": "Get traffic information for the Johor-Singapore Causeway in a specific direction",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "crossings"
+                ],
+                "summary": "Get Causeway traffic",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "sg-to-my",
+                        "description": "Direction (sg-to-my or my-to-sg)",
+                        "name": "direction",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.CrossingInfoResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/crossings/causeway/both": {
+            "get": {
+                "description": "Get traffic information for both directions (SG to MY and MY to SG) on the Johor-Singapore Causeway",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "crossings"
+                ],
+                "summary": "Get Causeway traffic for both directions",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.CrossingsResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/crossings/tuas": {
+            "get": {
+                "description": "Get traffic information for the Tuas Second Link in a specific direction",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "crossings"
+                ],
+                "summary": "Get Tuas Second Link traffic",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "sg-to-my",
+                        "description": "Direction (sg-to-my or my-to-sg)",
+                        "name": "direction",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.CrossingInfoResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/crossings/tuas/both": {
+            "get": {
+                "description": "Get traffic information for both directions (SG to MY and MY to SG) on the Tuas Second Link",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "crossings"
+                ],
+                "summary": "Get Tuas Second Link traffic for both directions",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.CrossingsResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "api.CrossingInfoResponse": {
+            "type": "object",
+            "properties": {
+                "crossing_name": {
+                    "type": "string"
+                },
+                "delay_minutes": {
+                    "description": "Additional delay due to traffic",
+                    "type": "integer"
+                },
+                "destination": {
+                    "type": "string"
+                },
+                "distance": {
+                    "type": "string"
+                },
+                "duration_in_traffic": {
+                    "description": "Duration with current traffic",
+                    "type": "string"
+                },
+                "duration_normal": {
+                    "description": "Duration without traffic",
+                    "type": "string"
+                },
+                "duration_seconds": {
+                    "description": "Duration in seconds for comparison",
+                    "type": "integer"
+                },
+                "origin": {
+                    "type": "string"
+                },
+                "timestamp": {
+                    "type": "string"
+                },
+                "traffic_status": {
+                    "description": "\"light\", \"moderate\", \"heavy\", \"severe\"",
+                    "type": "string"
+                }
+            }
+        },
+        "api.CrossingsResponse": {
+            "type": "object",
+            "properties": {
+                "crossings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/api.CrossingInfoResponse"
+                    }
+                },
+                "timestamp": {
+                    "type": "string"
+                }
+            }
+        },
+        "api.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

@@ -1,24 +1,34 @@
-package main
+package config
 
 import (
+	"fmt"
 	"os"
 
 	"github.com/joho/godotenv"
 )
 
+// Config holds application configuration
 type Config struct {
 	GoogleMapsAPIKey string
 	Port             string
 }
 
-func LoadConfig() *Config {
+// Load reads configuration from environment variables and .env file
+func Load() (*Config, error) {
 	// Load .env file (ignore error if it doesn't exist)
-	godotenv.Load()
+	_ = godotenv.Load()
 
-	return &Config{
+	cfg := &Config{
 		GoogleMapsAPIKey: getEnv("GOOGLE_MAPS_API_KEY", ""),
 		Port:             getEnv("PORT", "8080"),
 	}
+
+	// Validate required fields
+	if cfg.GoogleMapsAPIKey == "" {
+		return nil, fmt.Errorf("GOOGLE_MAPS_API_KEY environment variable is required")
+	}
+
+	return cfg, nil
 }
 
 func getEnv(key, defaultValue string) string {

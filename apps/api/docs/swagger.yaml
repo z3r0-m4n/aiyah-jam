@@ -1,0 +1,165 @@
+basePath: /api/v1
+definitions:
+  api.CrossingInfoResponse:
+    properties:
+      crossing_name:
+        type: string
+      delay_minutes:
+        description: Additional delay due to traffic
+        type: integer
+      destination:
+        type: string
+      distance:
+        type: string
+      duration_in_traffic:
+        description: Duration with current traffic
+        type: string
+      duration_normal:
+        description: Duration without traffic
+        type: string
+      duration_seconds:
+        description: Duration in seconds for comparison
+        type: integer
+      origin:
+        type: string
+      timestamp:
+        type: string
+      traffic_status:
+        description: '"light", "moderate", "heavy", "severe"'
+        type: string
+    type: object
+  api.CrossingsResponse:
+    properties:
+      crossings:
+        items:
+          $ref: '#/definitions/api.CrossingInfoResponse'
+        type: array
+      timestamp:
+        type: string
+    type: object
+  api.ErrorResponse:
+    properties:
+      error:
+        type: string
+      message:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@example.com
+    name: API Support
+  description: |-
+    API for checking traffic conditions at Singapore-Malaysia border crossings
+    Provides real-time traffic information for Johor-Singapore Causeway and Tuas Second Link
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  title: Border Crossing Traffic API
+  version: "1.0"
+paths:
+  /crossings:
+    get:
+      description: Get traffic information for all Singapore-Malaysia border crossings
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.CrossingsResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Get all border crossings
+      tags:
+      - crossings
+  /crossings/causeway:
+    get:
+      description: Get traffic information for the Johor-Singapore Causeway in a specific
+        direction
+      parameters:
+      - default: sg-to-my
+        description: Direction (sg-to-my or my-to-sg)
+        in: query
+        name: direction
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.CrossingInfoResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Get Causeway traffic
+      tags:
+      - crossings
+  /crossings/causeway/both:
+    get:
+      description: Get traffic information for both directions (SG to MY and MY to
+        SG) on the Johor-Singapore Causeway
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.CrossingsResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Get Causeway traffic for both directions
+      tags:
+      - crossings
+  /crossings/tuas:
+    get:
+      description: Get traffic information for the Tuas Second Link in a specific
+        direction
+      parameters:
+      - default: sg-to-my
+        description: Direction (sg-to-my or my-to-sg)
+        in: query
+        name: direction
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.CrossingInfoResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Get Tuas Second Link traffic
+      tags:
+      - crossings
+  /crossings/tuas/both:
+    get:
+      description: Get traffic information for both directions (SG to MY and MY to
+        SG) on the Tuas Second Link
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.CrossingsResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Get Tuas Second Link traffic for both directions
+      tags:
+      - crossings
+schemes:
+- http
+- https
+swagger: "2.0"
